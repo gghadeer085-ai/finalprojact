@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>منظِّم</title>
+</head>
+<body>
+    <header>
+        <img width="80" src="img.jpg" alt="logo">
+        <nav class="navigation">
+            <ul>
+                <li><a href="#aboutMe">About Me</a></li>
+                <li><a href="#contactMe">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <hr /> 
+    <section class="hero">
+<div class="heroSub">
+    <h1 class="name">مُنظِّم</h1>
+    <h1 class="title">موقع ذكي وسهل الاستخدام يساعدك على إدارة وترتيب مهامك اليومية بكفاءة وسرعة، لتعشَ تجربة عمل منتجة وخالية من التشتت</h1>
+</div>
+<img src="img1.jpg" alt="hero imge" class="heroImg"/>
+    </section>
+    <div class="add-task-card">
+        <div class="add-task-test">
+            <h2>اهلاً بِك!</h2>
+            <p>ما الأنشِطة التي تود القيام بِها اليوم ؟</p>
+            <span class="desc">أضف مهامك ونظم مُخططات يومك بسهولة</span>
+        </div>
+        <div class="add-task-btn">
+            <button>+</button>
+            <div class="tasks-list">
+                <ul id="taskList"></ul>
+            </div>
+        </div>
+    </div>
+    <script>
+        const addBtn = document.querySelector('.add-task-btn button');
+        const taskList = document.getElementById('taskList');
+
+        addBtn.addEventListener('click',()=>{
+            const task = prompt("ادخل المهمه التي تريد اضافتها");
+            if(task && task.trim() != ' '){
+                const li = document.createElement('li');
+                li.textContent = task.trim();
+                li.style.padding = '8px 0';
+                li.style,borderBottom = '1px solid #add';
+                taskList.appendChild(li);
+            }
+        });
+    </script>
+</body>
+</html>
+
